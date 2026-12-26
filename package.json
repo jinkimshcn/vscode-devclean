@@ -1,0 +1,237 @@
+{
+  "name": "devclean-local",
+  "displayName": "DevClean Local",
+  "description": "Offline developer toolbox: JSON, Base64, URL, JWT decode, UUID, timestamps, regex and text cleanup. 100% local, zero telemetry.",
+  "version": "0.1.0",
+  "publisher": "jinkimshcn",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jinkimshcn/vscode-devclean.git"
+  },
+  "homepage": "https://github.com/jinkimshcn/vscode-devclean#readme",
+  "bugs": {
+    "url": "https://github.com/jinkimshcn/vscode-devclean/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "json",
+    "base64",
+    "jwt",
+    "uuid",
+    "timestamp",
+    "regex",
+    "offline"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "Runs fully locally and never sends data anywhere."
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "devclean.json.format",
+        "title": "DevClean: JSON Format (2-space)"
+      },
+      {
+        "command": "devclean.json.minify",
+        "title": "DevClean: JSON Minify"
+      },
+      {
+        "command": "devclean.json.sortKeys",
+        "title": "DevClean: JSON Sort Keys (recursive)"
+      },
+      {
+        "command": "devclean.json.validate",
+        "title": "DevClean: JSON Validate"
+      },
+      {
+        "command": "devclean.base64.encode",
+        "title": "DevClean: Base64 Encode (UTF-8)"
+      },
+      {
+        "command": "devclean.base64.decode",
+        "title": "DevClean: Base64 Decode (UTF-8)"
+      },
+      {
+        "command": "devclean.url.encode",
+        "title": "DevClean: URL Encode"
+      },
+      {
+        "command": "devclean.url.decode",
+        "title": "DevClean: URL Decode"
+      },
+      {
+        "command": "devclean.jwt.decode",
+        "title": "DevClean: JWT Decode (offline, signature not verified)"
+      },
+      {
+        "command": "devclean.uuid.generate",
+        "title": "DevClean: Generate UUID v4 (insert at cursor)"
+      },
+      {
+        "command": "devclean.timestamp.convert",
+        "title": "DevClean: Timestamp Convert (Unix ↔ ISO-8601)"
+      },
+      {
+        "command": "devclean.timestamp.insertNow",
+        "title": "DevClean: Insert Current Unix Timestamp (seconds)"
+      },
+      {
+        "command": "devclean.timestamp.insertNowMs",
+        "title": "DevClean: Insert Current Unix Timestamp (milliseconds)"
+      },
+      {
+        "command": "devclean.text.dedupeLines",
+        "title": "DevClean: Deduplicate Lines (keep order)"
+      },
+      {
+        "command": "devclean.text.sortLinesAsc",
+        "title": "DevClean: Sort Lines A→Z"
+      },
+      {
+        "command": "devclean.text.sortLinesDesc",
+        "title": "DevClean: Sort Lines Z→A"
+      },
+      {
+        "command": "devclean.text.trimLines",
+        "title": "DevClean: Trim Line Whitespace"
+      },
+      {
+        "command": "devclean.text.removeBlankLines",
+        "title": "DevClean: Remove Blank Lines"
+      },
+      {
+        "command": "devclean.regex.extract",
+        "title": "DevClean: Regex Extract Matches"
+      },
+      {
+        "command": "devclean.regex.replace",
+        "title": "DevClean: Regex Find & Replace"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "devclean.submenu",
+        "label": "DevClean Local"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "devclean.submenu",
+          "group": "devclean@1"
+        }
+      ],
+      "devclean.submenu": [
+        {
+          "command": "devclean.json.format",
+          "group": "1_json@1"
+        },
+        {
+          "command": "devclean.json.minify",
+          "group": "1_json@2"
+        },
+        {
+          "command": "devclean.json.sortKeys",
+          "group": "1_json@3"
+        },
+        {
+          "command": "devclean.json.validate",
+          "group": "1_json@4"
+        },
+        {
+          "command": "devclean.base64.encode",
+          "group": "2_codec@1"
+        },
+        {
+          "command": "devclean.base64.decode",
+          "group": "2_codec@2"
+        },
+        {
+          "command": "devclean.url.encode",
+          "group": "2_codec@3"
+        },
+        {
+          "command": "devclean.url.decode",
+          "group": "2_codec@4"
+        },
+        {
+          "command": "devclean.jwt.decode",
+          "group": "3_jwt@1"
+        },
+        {
+          "command": "devclean.uuid.generate",
+          "group": "4_id@1"
+        },
+        {
+          "command": "devclean.timestamp.convert",
+          "group": "5_time@1"
+        },
+        {
+          "command": "devclean.timestamp.insertNow",
+          "group": "5_time@2"
+        },
+        {
+          "command": "devclean.timestamp.insertNowMs",
+          "group": "5_time@3"
+        },
+        {
+          "command": "devclean.text.dedupeLines",
+          "group": "6_text@1"
+        },
+        {
+          "command": "devclean.text.sortLinesAsc",
+          "group": "6_text@2"
+        },
+        {
+          "command": "devclean.text.sortLinesDesc",
+          "group": "6_text@3"
+        },
+        {
+          "command": "devclean.text.trimLines",
+          "group": "6_text@4"
+        },
+        {
+          "command": "devclean.text.removeBlankLines",
+          "group": "6_text@5"
+        },
+        {
+          "command": "devclean.regex.extract",
+          "group": "7_regex@1"
+        },
+        {
+          "command": "devclean.regex.replace",
+          "group": "7_regex@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json",
+    "bundle": "node esbuild.mjs",
+    "compile": "npm run check && npm run bundle",
+    "test": "npm run compile && node scripts/run-tests.mjs",
+    "package": "npm run compile && vsce package --no-dependencies --allow-missing-repository --out devclean-local-0.1.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "icon": "assets/icon.png"
+}
